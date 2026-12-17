@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillMatch — Apni Skills Daalo, Apna Sahi Job Role Pao</title>
+  <meta
+    name="description"
+    content="SkillMatch helps B.Tech, BCA, B.Sc IT, and MCA graduates discover companies and job roles that match their current tech skills."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#275df5',
+              blueDark: '#1c49cc',
+              ink: '#121224',
+              muted: '#474d6a',
+              subtle: '#717b9e',
+              surface: '#f8faff',
+              coral: '#f05537',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-brand-ink font-sans antialiased selection:bg-blue-100 selection:text-brand-blue min-h-screen flex flex-col">
+
+  <!-- Sticky White Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Left: Brand + Nav Links -->
+      <div class="flex items-center gap-8 lg:gap-10">
+        <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue text-white shadow-sm shadow-blue-600/30 transition-transform group-hover:scale-105">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </span>
+          <span class="text-xl font-extrabold tracking-tight text-brand-ink">
+            Skill<span class="text-brand-blue">Match</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-semibold text-brand-muted md:flex">
+          <a href="#skill-finder" class="transition-colors hover:text-brand-blue">Skill Finder</a>
+          <a href="#how-it-works" class="transition-colors hover:text-brand-blue">How It Works</a>
+          <a href="#how-it-works" class="inline-flex items-center gap-1.5 transition-colors hover:text-brand-blue">
+            <span>For Graduates</span>
+            <span class="rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-brand-coral ring-1 ring-orange-200">
+              Free
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right: Auth Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="user-badge" class="hidden items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-brand-blue ring-1 ring-blue-200 sm:px-3">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+            <span id="user-name-label" class="max-w-[92px] truncate sm:max-w-none">Signed in</span>
+          </span>
+          <button
+            id="sign-out-btn"
+            type="button"
+            class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-muted transition-colors hover:border-slate-300 hover:text-brand-ink sm:px-3.5"
+          >
+            Sign Out
+          </button>
+        </div>
+        <button
+          id="sign-in-btn"
+          type="button"
+          class="inline-flex items-center justify-center rounded-full border border-brand-blue bg-white px-4 py-2 text-sm font-bold text-brand-blue transition-all hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 sm:px-5"
+        >
+          Sign In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section (Light Soft-Blue Gradient Wash) -->
+    <section
+      id="skill-finder"
+      class="relative overflow-hidden bg-gradient-to-b from-[#f3f6ff] via-[#f8faff] to-white px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8"
+    >
+      <div class="mx-auto max-w-5xl text-center">
+        <!-- Headline -->
+        <h1 class="text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
+          Apni Skills Daalo, Apna Sahi Job Role Pao
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mx-auto mt-3 max-w-2xl text-sm font-medium text-brand-muted sm:text-base">
+          B.Tech, BCA, B.Sc IT aur MCA freshers &amp; experienced graduates ke liye — apni current skills chuno aur best-matching companies dekho.
+        </p>
+
+        <!-- Naukri-Style Floating Pill Finder Bar -->
+        <form
+          id="skill-finder-form"
+          class="mx-auto mt-8 max-w-4xl"
+          novalidate
+        >
+          <div class="flex flex-col items-stretch rounded-2xl border border-slate-200/90 bg-white p-2 shadow-[0_14px_40px_rgba(39,93,245,0.08)] md:flex-row md:items-center md:rounded-full md:pl-5 md:pr-2 md:py-2">
+            <!-- Degree Segment -->
+            <div class="flex flex-1 items-center gap-2.5 border-b border-slate-100 px-3 py-2.5 md:border-b-0 md:border-r md:border-slate-200 md:px-3 md:py-1">
+              <svg class="h-5 w-5 shrink-0 text-brand-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
+              </svg>
+              <div class="flex flex-1 flex-col text-left">
+                <label for="degree-select" class="text-[11px] font-semibold uppercase tracking-wider text-brand-subtle">
+                  Degree
+                </label>
+                <select
+                  id="degree-select"
+                  name="degree"
+                  class="w-full cursor-pointer bg-transparent text-sm font-semibold text-brand-ink focus:outline-none"
+                >
+                  <option value="B.Tech">B.Tech</option>
+                  <option value="BCA">BCA</option>
+                  <option value="B.Sc IT">B.Sc IT</option>
+                  <option value="MCA">MCA</option>
+                  <option value="Any">Any</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Experience Segment -->
+            <div class="flex flex-1 items-center gap-2.5 border-b border-slate-100 px-3 py-2.5 md:border-b-0 md:border-r md:border-slate-200 md:px-4 md:py-1">
+              <svg class="h-5 w-5 shrink-0 text-brand-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <div class="flex flex-1 flex-col text-left">
+                <label for="experience-select" class="text-[11px] font-semibold uppercase tracking-wider text-brand-subtle">
+                  Experience
+                </label>
+                <select
+                  id="experience-select"
+                  name="experience"
+                  class="w-full cursor-pointer bg-transparent text-sm font-semibold text-brand-ink focus:outline-none"
+                >
+                  <option value="Fresher">Fresher</option>
+                  <option value="0-1 Yr">0-1 Yr</option>
+                  <option value="1-3 Yrs">1-3 Yrs</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Selected Skills Summary Segment -->
+            <button
+              id="skills-summary-trigger"
+              type="button"
+              class="flex flex-[1.2] items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-slate-50/70 md:rounded-lg md:px-4 md:py-1"
+            >
+              <svg class="h-5 w-5 shrink-0 text-brand-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <div class="min-w-0 flex-1">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-brand-subtle">
+                  Your Skills
+                </span>
+                <span id="skills-bar-summary" class="block truncate text-sm font-semibold text-brand-muted">
+                  Pick skills below
+                </span>
+              </div>
+            </button>
+
+            <!-- Primary CTA Button -->
+            <button
+              id="find-companies-btn"
+              type="submit"
+              class="mt-2 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/25 transition-all hover:bg-brand-blueDark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 active:scale-[0.99] md:mt-0 md:rounded-full md:px-7"
+            >
+              <span>Find Matching Companies</span>
+            </button>
+          </div>
+
+          <!-- Skills Toggle Chips Section (Naukri-style Card Pill Grid) -->
+          <div class="mx-auto mt-8 max-w-4xl">
+            <div class="mb-3.5 flex flex-wrap items-center justify-center gap-3 text-xs">
+              <span class="font-semibold text-brand-muted">
+                Tap the skills you know:
+              </span>
+              <span id="selected-count" class="rounded-full bg-blue-50 px-2.5 py-0.5 font-bold text-brand-blue ring-1 ring-blue-200/80">
+                0 selected
+              </span>
+              <button
+                id="clear-skills-btn"
+                type="button"
+                class="hidden font-semibold text-brand-coral hover:underline"
+              >
+                Clear all
+              </button>
+            </div>
+
+            <div
+              id="skills-container"
+              role="group"
+              aria-label="Select your current skills"
+              class="flex flex-wrap items-center justify-center gap-3"
+            >
+              <button type="button" aria-pressed="false" data-skill="HTML" class="skill-chip">
+                <span class="chip-icon bg-orange-50 text-orange-600">&lt;/&gt;</span>
+                <span>HTML</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="CSS" class="skill-chip">
+                <span class="chip-icon bg-sky-50 text-sky-600">#</span>
+                <span>CSS</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="JavaScript" class="skill-chip">
+                <span class="chip-icon bg-amber-50 text-amber-600">JS</span>
+                <span>JavaScript</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="Java" class="skill-chip">
+                <span class="chip-icon bg-red-50 text-red-600">Jv</span>
+                <span>Java</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="Python" class="skill-chip">
+                <span class="chip-icon bg-indigo-50 text-indigo-600">Py</span>
+                <span>Python</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="SQL" class="skill-chip">
+                <span class="chip-icon bg-emerald-50 text-emerald-600">DB</span>
+                <span>SQL</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="React" class="skill-chip">
+                <span class="chip-icon bg-cyan-50 text-cyan-600">Rx</span>
+                <span>React</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="Node.js" class="skill-chip">
+                <span class="chip-icon bg-lime-50 text-lime-700">Nd</span>
+                <span>Node.js</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="Git" class="skill-chip">
+                <span class="chip-icon bg-rose-50 text-rose-600">Gt</span>
+                <span>Git</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="C++" class="skill-chip">
+                <span class="chip-icon bg-violet-50 text-violet-600">C+</span>
+                <span>C++</span>
+              </button>
+              <button type="button" aria-pressed="false" data-skill="DSA" class="skill-chip">
+                <span class="chip-icon bg-blue-50 text-brand-blue">{}</span>
+                <span>DSA</span>
+              </button>
+            </div>
+
+            <!-- Inline Feedback Banner -->
+            <div
+              id="finder-feedback"
+              role="status"
+              aria-live="polite"
+              class="mx-auto mt-6 hidden max-w-2xl rounded-xl border px-4 py-3 text-sm font-medium"
+            ></div>
+          </div>
+        </form>
+
+        <!-- Matching Companies Results Section (Right Below Skill Finder Box) -->
+        <div id="results-section" class="mx-auto mt-10 hidden max-w-5xl text-left">
+          <div class="mb-5 flex flex-col gap-3 border-b border-slate-200/80 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 id="results-heading" class="text-xl font-extrabold tracking-tight text-brand-ink sm:text-2xl">
+                  Matching Companies &amp; Roles
+                </h2>
+                <button
+                  id="reset-filters-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-brand-muted transition-colors hover:border-blue-300 hover:text-brand-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+                >
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Reset Filters</span>
+                </button>
+              </div>
+              <p id="results-subtitle" class="mt-1 text-sm font-medium text-brand-muted"></p>
+            </div>
+            <span id="results-auth-hint" class="hidden self-start rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 sm:self-auto">
+              Showing top 2 free matches
+            </span>
+          </div>
+
+          <div id="results-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="border-t border-slate-100 bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <h2 class="text-2xl font-extrabold tracking-tight text-brand-ink sm:text-3xl">
+            How It Works
+          </h2>
+          <p class="mt-2 text-sm text-brand-muted sm:text-base">
+            3 simple steps mein apni degree aur skills ke hisaab se right career role find karein.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          <!-- Step 1 -->
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand-blue">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-brand-subtle">Step 1</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-brand-ink">
+              Select Degree &amp; Skills
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-brand-muted">
+              Choose B.Tech, BCA, B.Sc IT, or MCA, set your experience level, and tap the technical skills you already know.
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-coral">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-brand-subtle">Step 2</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-brand-ink">
+              Match With Companies
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-brand-muted">
+              SkillMatch compares your profile with hiring requirements from top startups, fintechs, and IT companies.
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-brand-subtle">Step 3</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-brand-ink">
+              Target the Right Role
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-brand-muted">
+              See exact job roles you qualify for today and identify 1–2 high-impact skills to boost your match score.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple Light Footer with Disclaimer -->
+  <footer class="border-t border-slate-200/80 bg-[#f8faff] px-4 py-6 text-center text-xs text-brand-subtle sm:px-6">
+    <p class="font-semibold text-brand-muted">
+      &copy; <span id="current-year"></span> SkillMatch. Built for B.Tech, BCA, B.Sc IT &amp; MCA graduates.
+    </p>
+    <p class="mt-1.5 font-medium text-brand-subtle">
+      Verify eligibility and apply directly on the official company career page.
+    </p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div
+    id="login-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+  >
+    <div class="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7">
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Close sign in modal"
+        class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue text-white shadow-sm shadow-blue-600/25">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-brand-ink">
+          Skill<span class="text-brand-blue">Match</span>
+        </span>
+      </div>
+
+      <h3 id="login-modal-title" class="mt-5 text-xl font-extrabold text-brand-ink">
+        Sign in to unlock all matches
+      </h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-brand-muted">
+        Get full access to every matched company, skill gap breakdown, and official direct apply career links.
+      </p>
+
+      <button
+        id="google-signin-btn"
+        type="button"
+        class="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-brand-ink shadow-sm transition-all hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue active:scale-[0.99]"
+      >
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="mt-4 text-center text-xs text-brand-subtle">
+        Instant one-click preview login for SkillMatch graduates.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

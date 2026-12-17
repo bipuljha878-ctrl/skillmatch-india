@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "company": "TCS",
+    "role": "Assistant System Engineer",
+    "type": "Service",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["Java", "Python", "SQL", "Git"],
+    "salaryRange": "₹3.5 - 7 LPA",
+    "careerUrl": "https://www.tcs.com/careers"
+  },
+  {
+    "id": 2,
+    "company": "Infosys",
+    "role": "Systems Engineer",
+    "type": "Service",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["Java", "SQL", "HTML", "CSS"],
+    "salaryRange": "₹3.6 - 6.5 LPA",
+    "careerUrl": "https://www.infosys.com/careers.html"
+  },
+  {
+    "id": 3,
+    "company": "Wipro",
+    "role": "Project Engineer",
+    "type": "Service",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT"],
+    "experience": "Fresher",
+    "requiredSkills": ["Python", "SQL", "Java", "Git"],
+    "salaryRange": "₹3.5 - 5.5 LPA",
+    "careerUrl": "https://careers.wipro.com/"
+  },
+  {
+    "id": 4,
+    "company": "Accenture",
+    "role": "Associate Software Engineer",
+    "type": "Service",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "SQL", "Git"],
+    "salaryRange": "₹4.5 - 6.5 LPA",
+    "careerUrl": "https://www.accenture.com/in-en/careers"
+  },
+  {
+    "id": 5,
+    "company": "Cognizant",
+    "role": "Programmer Analyst Trainee",
+    "type": "Service",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "0-1 Yr",
+    "requiredSkills": ["Java", "SQL", "JavaScript", "Git"],
+    "salaryRange": "₹4 - 6.5 LPA",
+    "careerUrl": "https://careers.cognizant.com/in/en"
+  },
+  {
+    "id": 6,
+    "company": "Zoho",
+    "role": "Member Technical Staff (Web)",
+    "type": "Product",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["C++", "Java", "HTML", "CSS", "JavaScript"],
+    "salaryRange": "₹5 - 8.5 LPA",
+    "careerUrl": "https://www.zoho.com/careers/"
+  },
+  {
+    "id": 7,
+    "company": "Freshworks",
+    "role": "Junior Full Stack Developer",
+    "type": "Product",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "0-1 Yr",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Git"],
+    "salaryRange": "₹7 - 12 LPA",
+    "careerUrl": "https://www.freshworks.com/company/careers/"
+  },
+  {
+    "id": 8,
+    "company": "Flipkart",
+    "role": "Software Development Engineer I",
+    "type": "Product",
+    "eligibleDegrees": ["B.Tech", "MCA"],
+    "experience": "1-3 Yrs",
+    "requiredSkills": ["Java", "DSA", "SQL", "Git"],
+    "salaryRange": "₹14 - 22 LPA",
+    "careerUrl": "https://www.flipkartcareers.com/"
+  },
+  {
+    "id": 9,
+    "company": "Zomato",
+    "role": "Junior Frontend Developer",
+    "type": "Product",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "0-1 Yr",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "React", "Git"],
+    "salaryRange": "₹8 - 14 LPA",
+    "careerUrl": "https://www.zomato.com/careers"
+  },
+  {
+    "id": 10,
+    "company": "Zerodha",
+    "role": "Backend Engineer (Node.js)",
+    "type": "Product",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "1-3 Yrs",
+    "requiredSkills": ["JavaScript", "Node.js", "SQL", "Git"],
+    "salaryRange": "₹12 - 20 LPA",
+    "careerUrl": "https://zerodha.com/careers"
+  },
+  {
+    "id": 11,
+    "company": "Razorpay",
+    "role": "Associate Frontend Engineer",
+    "type": "Startup",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "0-1 Yr",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "React", "Git"],
+    "salaryRange": "₹8 - 15 LPA",
+    "careerUrl": "https://razorpay.com/jobs/"
+  },
+  {
+    "id": 12,
+    "company": "Swiggy",
+    "role": "Junior Data & SQL Analyst",
+    "type": "Startup",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["Python", "SQL", "Git"],
+    "salaryRange": "₹5 - 9 LPA",
+    "careerUrl": "https://careers.swiggy.com/"
+  },
+  {
+    "id": 13,
+    "company": "Paytm",
+    "role": "Junior Backend Developer",
+    "type": "Startup",
+    "eligibleDegrees": ["B.Tech", "BCA", "MCA"],
+    "experience": "0-1 Yr",
+    "requiredSkills": ["Java", "SQL", "DSA", "Git"],
+    "salaryRange": "₹6 - 11 LPA",
+    "careerUrl": "https://paytm.com/careers/"
+  },
+  {
+    "id": 14,
+    "company": "Juspay",
+    "role": "Software Engineer (DSA & Systems)",
+    "type": "Startup",
+    "eligibleDegrees": ["B.Tech", "MCA"],
+    "experience": "Fresher",
+    "requiredSkills": ["C++", "DSA", "Git"],
+    "salaryRange": "₹10 - 16 LPA",
+    "careerUrl": "https://juspay.in/careers"
+  },
+  {
+    "id": 15,
+    "company": "Meesho",
+    "role": "Associate Software Engineer",
+    "type": "Startup",
+    "eligibleDegrees": ["B.Tech", "BCA", "B.Sc IT", "MCA"],
+    "experience": "1-3 Yrs",
+    "requiredSkills": ["Python", "JavaScript", "Node.js", "SQL", "DSA"],
+    "salaryRange": "₹10 - 18 LPA",
+    "careerUrl": "https://www.meesho.io/jobs"
+  }
+]
