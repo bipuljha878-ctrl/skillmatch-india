@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const AUTH_STORAGE_KEY = "skillmatch_user";
-
   const state = {
     degree: "B.Tech",
     experience: "Fresher",
@@ -94,39 +92,19 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#39;");
   }
 
-  function getCurrentUser() {
-    try {
-      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
   function isLoggedIn() {
-    return Boolean(getCurrentUser());
+    return Boolean(window.__skillmatchAuthUser);
   }
 
-  function signInMockGoogle() {
-    const mockUser = {
-      name: "Graduate User",
-      email: "graduate@gmail.com",
-      provider: "google",
-      signedInAt: new Date().toISOString(),
-    };
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mockUser));
-    closeLoginModal();
-
-    if (state.lastMatches) {
-      renderResults(state.lastMatches);
+  function triggerFirebaseSignIn() {
+    if (typeof window.skillmatchSignIn === "function") {
+      window.skillmatchSignIn();
+      return;
     }
-  }
-
-  function openLoginModal() {
-    loginModal.classList.remove("hidden");
-    loginModal.classList.add("flex");
-    document.body.classList.add("overflow-hidden");
-    googleSignInBtn.focus();
+    const navbarLoginBtn = document.getElementById("google-login-btn");
+    if (navbarLoginBtn) {
+      navbarLoginBtn.click();
+    }
   }
 
   function closeLoginModal() {
@@ -465,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const unlockBtn = document.getElementById("unlock-matches-btn");
     if (unlockBtn) {
-      unlockBtn.addEventListener("click", openLoginModal);
+      unlockBtn.addEventListener("click", triggerFirebaseSignIn);
     }
   }
 
@@ -584,5 +562,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  googleSignInBtn.addEventListener("click", signInMockGoogle);
+  if (googleSignInBtn) {
+    googleSignInBtn.addEventListener("click", triggerFirebaseSignIn);
+  }
+
+  window.addEventListener("skillmatch-auth-changed", (event) => {
+    if (event.detail && event.detail.user) {
+      closeLoginModal();
+    }
+    if (state.lastMatches) {
+      renderResults(state.lastMatches);
+    }
+  });
 });
