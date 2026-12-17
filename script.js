@@ -27,11 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetFiltersBtn = document.getElementById("reset-filters-btn");
   const skillFinderSection = document.getElementById("skill-finder");
 
-  const signInBtn = document.getElementById("sign-in-btn");
-  const userBadge = document.getElementById("user-badge");
-  const userNameLabel = document.getElementById("user-name-label");
-  const signOutBtn = document.getElementById("sign-out-btn");
-
   const loginModal = document.getElementById("login-modal");
   const closeModalBtn = document.getElementById("close-modal-btn");
   const googleSignInBtn = document.getElementById("google-signin-btn");
@@ -112,17 +107,18 @@ document.addEventListener("DOMContentLoaded", () => {
     return Boolean(getCurrentUser());
   }
 
-  function updateAuthUI() {
-    const user = getCurrentUser();
-    if (user) {
-      signInBtn.classList.add("hidden");
-      userBadge.classList.remove("hidden");
-      userBadge.classList.add("flex");
-      userNameLabel.textContent = user.name || "Signed in";
-    } else {
-      signInBtn.classList.remove("hidden");
-      userBadge.classList.add("hidden");
-      userBadge.classList.remove("flex");
+  function signInMockGoogle() {
+    const mockUser = {
+      name: "Graduate User",
+      email: "graduate@gmail.com",
+      provider: "google",
+      signedInAt: new Date().toISOString(),
+    };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mockUser));
+    closeLoginModal();
+
+    if (state.lastMatches) {
+      renderResults(state.lastMatches);
     }
   }
 
@@ -573,17 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Navbar Sign In / Sign Out & Login Modal events
-  signInBtn.addEventListener("click", openLoginModal);
-
-  signOutBtn.addEventListener("click", () => {
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    updateAuthUI();
-    if (state.lastMatches) {
-      renderResults(state.lastMatches);
-    }
-  });
-
+  // Login Modal events
   closeModalBtn.addEventListener("click", closeLoginModal);
 
   loginModal.addEventListener("click", (event) => {
@@ -598,22 +584,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  googleSignInBtn.addEventListener("click", () => {
-    const mockUser = {
-      name: "Graduate User",
-      email: "graduate@gmail.com",
-      provider: "google",
-      signedInAt: new Date().toISOString(),
-    };
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mockUser));
-    updateAuthUI();
-    closeLoginModal();
-
-    if (state.lastMatches) {
-      renderResults(state.lastMatches);
-    }
-  });
-
-  // Initialize auth UI on load
-  updateAuthUI();
+  googleSignInBtn.addEventListener("click", signInMockGoogle);
 });
