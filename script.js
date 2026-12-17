@@ -93,7 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function isLoggedIn() {
-    return Boolean(window.__skillmatchAuthUser);
+    if (window.__skillmatchAuthUser) {
+      return true;
+    }
+    const statusText = document.getElementById("user-status")?.textContent?.trim() || "";
+    const logoutBtnEl = document.getElementById("logout-btn");
+    const logoutVisible = logoutBtnEl ? logoutBtnEl.style.display !== "none" : false;
+    return statusText.startsWith("Logged in as") || logoutVisible;
   }
 
   function triggerFirebaseSignIn() {
@@ -566,12 +572,35 @@ document.addEventListener("DOMContentLoaded", () => {
     googleSignInBtn.addEventListener("click", triggerFirebaseSignIn);
   }
 
-  window.addEventListener("skillmatch-auth-changed", (event) => {
-    if (event.detail && event.detail.user) {
+  function handleAuthStateRefresh(loggedInNow) {
+    if (loggedInNow) {
       closeLoginModal();
     }
     if (state.lastMatches) {
       renderResults(state.lastMatches);
     }
+  }
+
+  window.addEventListener("skillmatch-auth-changed", (event) => {
+    handleAuthStateRefresh(Boolean(event.detail && event.detail.user) || isLoggedIn());
   });
+
+  const authBoxEl = document.getElementById("auth-box");
+  if (authBoxEl && typeof MutationObserver === "function") {
+    let prevAuthState = isLoggedIn();
+    const authObserver = new MutationObserver(() => {
+      const nextAuthState = isLoggedIn();
+      if (nextAuthState !== prevAuthState) {
+        prevAuthState = nextAuthState;
+        handleAuthStateRefresh(nextAuthState);
+      }
+    });
+    authObserver.observe(authBoxEl, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["style"],
+    });
+  }
 });
